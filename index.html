@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HostelIQ – Smart Hostel Management</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#64748b;--line:#e2e8f0;--soft:#f1f5f9;--acc:#4f46e5;--acc2:#8b5cf6;--side:#111827;--okbg:#dcfce7;--okt:#166534;--errbg:#fef2f2;--errt:#b91c1c;--warnbg:#fef3c7;--warnt:#92400e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--card:#171e30;--text:#e8ecf5;--muted:#93a0b8;--line:#28324a;--soft:#1f2740;--acc:#818cf8;--side:#0a0e19;--okbg:#14352a;--okt:#86efac;--errbg:#3b1717;--errt:#fca5a5;--warnbg:#3d3010;--warnt:#fcd34d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--card:#171e30;--text:#e8ecf5;--muted:#93a0b8;--line:#28324a;--soft:#1f2740;--acc:#818cf8;--side:#0a0e19;--okbg:#14352a;--okt:#86efac;--errbg:#3b1717;--errt:#fca5a5;--warnbg:#3d3010;--warnt:#fcd34d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--acc);text-decoration:none;cursor:pointer}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#111827,#312e81,#6366f1)}
+.wrap{width:420px;max-width:100%}.brand{text-align:center;color:#fff;margin-bottom:22px}
+.brandmark{width:62px;height:62px;margin:auto;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18)}.brandmark svg{width:44px;height:44px}.logo{width:62px;height:62px;margin:auto;display:flex;align-items:center;justify-content:center;border-radius:18px;background:#fff;color:#4f46e5;font-size:30px;font-weight:700}
+.brand h1{margin-top:10px;font-size:32px}.brand span{color:#c4b5fd}.brand p{opacity:.8;margin-top:4px}
+.box{background:var(--card);padding:30px;border-radius:22px;box-shadow:0 25px 70px rgba(0,0,0,.25)}
+.box h2{font-size:23px}.sub{color:var(--muted);margin:6px 0 20px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;font-size:15px;background:var(--card);color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}textarea{height:100px;resize:none}
+label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}
+button{border:0;background:var(--acc);color:#fff;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:700;width:100%;font-size:15px}
+button:hover{filter:brightness(1.1)}button.mini{width:auto;padding:6px 11px;font-size:12px}button.red{background:#dc2626}
+.demo{margin-top:16px;padding:12px;background:var(--soft);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.6}
+.center{text-align:center;margin-top:14px;font-size:14px;color:var(--muted)}
+.ok,.err{padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:14px}.ok{background:var(--okbg);color:var(--okt)}.err{background:var(--errbg);color:var(--errt)}
+.layout{display:flex;min-height:100vh}
+.side{width:240px;flex:none;background:var(--side);color:#fff;padding:24px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.slogo{font-size:22px;font-weight:700;padding:0 14px 28px}
+.side a{display:block;padding:13px 16px;color:#cbd5e1;border-radius:10px;margin-bottom:5px}
+.side a:hover,.side a.on{background:#4f46e5;color:#fff}
+.main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.top h1{font-size:26px}.top p{color:var(--muted);margin-top:4px}
+.av{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.pill{display:inline-block;padding:7px 14px;background:var(--soft);color:var(--acc);border-radius:20px;font-size:13px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:20px}
+.card,.panel{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 5px 20px rgba(15,23,42,.07)}
+.card p{color:var(--muted);margin-top:12px}.card h2{margin:5px 0}.card span{color:var(--muted);font-size:13px}
+.ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:18px}
+.pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px}.pt h2{font-size:17px}.pt b{color:var(--acc)}
+.prog{height:12px;background:var(--line);border-radius:20px;overflow:hidden;margin-bottom:16px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}.row b{color:var(--text);text-align:right}
+.sm{display:inline-block;background:var(--acc);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--soft);border-radius:12px;margin-bottom:10px}
+.cp p{color:var(--muted);margin:4px 0}.cp small{color:var(--muted)}.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.tag{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.pending{background:var(--warnbg);color:var(--warnt)}.done{background:var(--okbg);color:var(--okt)}.rej{background:var(--errbg);color:var(--errt)}
+.pr{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--line)}.CRITICAL{background:var(--errbg);color:var(--errt)}.HIGH{background:var(--warnbg);color:var(--warnt)}
+.sos{background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff;padding:28px;border-radius:16px;text-align:center}.sos p{margin:8px 0 18px;opacity:.9}
+.sosb{display:inline-block;background:#fff;color:#dc2626;padding:13px 22px;border-radius:10px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--muted);font-size:12px;text-transform:uppercase}.tbl tr.today td{background:var(--soft);font-weight:700}
+.scroll{overflow-x:auto}.inl{display:flex;gap:6px;align-items:center}.inl input{width:110px;padding:6px 9px;margin:0}
+.big{font-size:60px;text-align:center}.narrow{max-width:460px;margin:40px auto;text-align:center}
+@media (max-width:760px){.layout{flex-direction:column}.side{width:100%;height:auto;position:static;display:flex;gap:6px;overflow-x:auto;padding:12px}.slogo{display:none}.side a{white-space:nowrap;margin:0}.main{padding:18px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const KEY = "hostelhub-v1", RENT = 8000;
+const MENU = [["Monday","Poha + Tea","Rajma + Rice + Roti","Paneer Butter Masala + Roti"],["Tuesday","Aloo Paratha + Curd","Dal Tadka + Rice + Roti","Mix Veg + Roti + Kheer"],["Wednesday","Idli + Sambar","Chole + Rice + Roti","Egg Curry / Paneer + Roti"],["Thursday","Upma + Tea","Kadhi + Rice + Roti","Dal Makhani + Roti"],["Friday","Puri + Aloo Sabzi","Dal + Rice + Roti","Veg Biryani + Raita"],["Saturday","Sandwich + Tea","Chole Bhature","Fried Rice + Manchurian"],["Sunday","Chole Kulche","Special Thali","Pizza + Cold Drink"]];
+let DB, msg = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now = () => new Date().toLocaleString("en-GB", {day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit"});
+const today = () => new Date().toLocaleDateString("en-CA");
+const rnd = () => Math.random().toString(16).slice(2, 10);
+const staff = u => u.role !== "Student";
+const me = () => DB.users.find(u => u.email === DB.session);
+const nextId = a => a.reduce((m, x) => Math.max(m, x.id), 0) + 1;
+function load(){ try { const r = localStorage.getItem(KEY); if (r) return JSON.parse(r); } catch(e){} return null; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch(e){} }
+async function sha(s){
+  try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
+  catch(e){ let h = 5381; for (const c of s) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return "f" + h; }
+}
+async function mk(email, name, room, role, pw, fee, att){ const salt = rnd(); return {email, name, room, role, fee, att, salt, hash: await sha(salt + pw)}; }
+function avg(){ return DB.ratings.length ? DB.ratings.reduce((a, r) => a + r.s, 0) / DB.ratings.length : 0; }
+function roommates(u){ return DB.users.filter(o => o.email !== u.email && !staff(o) && o.room === u.room && u.room !== "Unassigned"); }
+function go(h){ if (location.hash === "#" + h) render(); else location.hash = h; }
+function say(t, m){ msg = {t, m}; }
+function flash(){ const x = msg; msg = null; return x ? `<div class="${x.t}">${esc(x.m)}</div>` : ""; }
+
+async function init(){
+  DB = load();
+  if (!DB) {
+    DB = {session: null, ratings: [], leaves: [], sos: [],
+      users: [await mk("mehak@gmail.com","Mehak Sehrawat","A-204","Student","1234","PAID",92), await mk("priya@gmail.com","Priya Sharma","A-204","Student","1234","PENDING",87),
+              await mk("anjali@gmail.com","Anjali Singh","B-102","Student","1234","PAID",95), await mk("warden@gmail.com","Warden Rao","-","Warden","warden123","-",100), await mk("admin@gmail.com","Admin","-","Admin","admin123","-",100)],
+      complaints: [{id:1, email:"mehak@gmail.com", cat:"Electricity", desc:"Fan is not working", prio:"HIGH", status:"Pending", time: now()}]};
+    save();
+  }
+  render();
+}
+
+// ---------- views ----------
+function loginView(){ return `<div class="wrap"><div class="brand"><div class="brandmark"><svg viewBox="0 0 64 64" aria-label="HostelIQ icon" role="img"><path d="M8 30 32 10l24 20v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V30Z" fill="#4f46e5"/><path d="M32 22 21 31v17h7v-9h8v9h7V31L32 22Z" fill="#fff"/><path d="M44 13 52 17v8l-8 4-8-4v-8l8-4Z" fill="#8b5cf6"/><path d="m41 21 2 2 4-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h1>Hostel<span>IQ</span></h1><p>Smart Hostel Management System</p></div>
+<div class="box"><h2>Welcome back 👋</h2><p class="sub">Manage your hostel smarter</p>${flash()}
+<form data-f="login"><input name="email" type="email" placeholder="Email address" required><input name="password" type="password" placeholder="Password" required>
+<select name="role"><option>Student</option><option>Warden</option><option>Admin</option></select><button>Login →</button></form>
+<p class="center">New student? <a href="#register">Create an account</a></p>
+<div class="demo"><b>Demo accounts</b><br>Student: mehak@gmail.com / 1234<br>Warden: warden@gmail.com / warden123<br>Admin: admin@gmail.com / admin123</div></div></div>`; }
+
+function regView(){ return `<div class="wrap"><div class="box"><h2>🎓 Student registration</h2><p class="sub">Create your account. The warden will assign your room.</p>${flash()}
+<form data-f="register"><label>Full name</label><input name="name" required><label>Email</label><input name="email" type="email" required>
+<label>Password (min 6 characters)</label><input name="password" type="password" required><label>Confirm password</label><input name="confirm" type="password" required>
+<button>Create account</button></form><p class="center"><a href="#">← Back to login</a></p></div></div>`; }
+
+function shell(active, content){
+  const nav = [["dashboard","📊 Dashboard"],["rooms","🛏️ Rooms"],["fees","💰 Fees"],["complaints","🔧 Complaints"],["mess","🍛 Mess"],["leave","📝 Leave"],["profile","👤 Profile"]];
+  return `<div class="layout"><nav class="side"><div class="slogo"><span style="display:inline-flex;vertical-align:middle;margin-right:8px"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V30Z" fill="#6366f1"/><path d="M32 22 21 31v17h7v-9h8v9h7V31L32 22Z" fill="#fff"/><path d="M44 13 52 17v8l-8 4-8-4v-8l8-4Z" fill="#a78bfa"/><path d="m41 21 2 2 4-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>HostelIQ</div>${nav.map(n => `<a href="#${n[0]}" class="${n[0] === active ? "on" : ""}">${n[1]}</a>`).join("")}<a data-a="logout">🚪 Logout</a></nav><main class="main">${content}</main></div>`;
+}
+
+function crow(c, st){
+  const o = DB.users.find(u => u.email === c.email);
+  return `<div class="cp"><div><b>${esc(c.cat)}</b> <span class="pr ${c.prio}">${c.prio}</span><p>${esc(c.desc)}</p><small>#${c.id} · ${esc(c.time)}${st ? " · " + esc(o ? o.name : c.email) : ""}</small></div>
+<div class="rt"><span class="tag ${c.status === "Pending" ? "pending" : "done"}">${c.status}</span>${st && c.status === "Pending" ? `<button class="mini" data-a="resolve" data-id="${c.id}">Mark resolved</button>` : ""}</div></div>`;
+}
+const mine = (arr, u) => arr.filter(x => staff(u) || x.email === u.email);
+
+function dashboard(u){
+  const st = staff(u), cs = mine(DB.complaints, u), pend = cs.filter(c => c.status === "Pending").length;
+  const pl = mine(DB.leaves, u).filter(l => l.status === "Pending").length, h = new Date().getHours();
+  const m = MENU[(new Date().getDay() + 6) % 7], a = avg();
+  return `<div class="top"><div><h1>${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${esc(u.name)} 👋</h1><p>Welcome to your smart hostel dashboard.</p></div><div class="av">${esc(u.name.split(" ").slice(0,2).map(w => w[0]).join(""))}</div></div>
+<div class="pill">Logged in as: <b>${esc(u.role)}</b> · ${esc(u.email)}</div>
+<div class="cards">
+<div class="card"><div class="ic">🛏️</div><p>${st ? "Account" : "My room"}</p><h2>${st ? esc(u.role) : esc(u.room)}</h2><span>${st ? "Staff access" : roommates(u).length + " roommate(s)"}</span></div>
+<div class="card"><div class="ic">💰</div><p>Fee status</p><h2>${st ? "N/A" : esc(u.fee)}</h2><span>₹${RENT.toLocaleString("en-IN")} / month</span></div>
+<div class="card"><div class="ic">🔧</div><p>${st ? "Open complaints" : "My complaints"}</p><h2>${pend}</h2><span>Pending · ${pl} leave pending</span></div>
+<div class="card"><div class="ic">⭐</div><p>Attendance</p><h2>${u.att}%</h2><span>${u.att >= 90 ? "Excellent" : "Needs improvement"}</span></div></div>
+<div class="grid"><div class="panel"><div class="pt"><h2>⭐ Smart hostel score</h2><b>91%</b></div><div class="prog"><i style="width:91%"></i></div>
+<div class="row">Cleanliness <b>94%</b></div><div class="row">Safety <b>96%</b></div><div class="row">Maintenance <b>87%</b></div><div class="row">Mess <b>${a ? Math.round(a * 20) : 88}%</b></div></div>
+<div class="panel"><div class="pt"><h2>🍛 Today’s mess</h2><b>⭐ ${a ? a.toFixed(1) : "–"}</b></div>
+<div class="row">🌅 Breakfast <b>${esc(m[1])}</b></div><div class="row">☀️ Lunch <b>${esc(m[2])}</b></div><div class="row">🌙 Dinner <b>${esc(m[3])}</b></div></div></div>
+<div class="grid"><div class="panel"><div class="pt"><h2>🔧 ${st ? "All recent complaints" : "My recent complaints"}</h2><a class="sm" href="#complaints">+ New complaint</a></div>
+${cs.slice(-3).reverse().map(c => crow(c, st)).join("") || '<p class="center">No complaints yet. 🎉</p>'}</div>
+<div class="sos"><h2>🚨 Emergency assistance</h2><p>Need immediate help?</p><a class="sosb" href="#sos">SEND SOS</a>
+${st && DB.sos.length ? `<p style="margin-top:16px">Latest alerts:<br>${DB.sos.slice(-3).reverse().map(s => esc(s.time + " · " + s.name + " · " + s.room)).join("<br>")}</p>` : ""}</div></div>`;
+}
+
+function complaints(u){
+  const st = staff(u), list = mine(DB.complaints, u).slice().reverse();
+  return `<div class="top"><div><h1>🔧 Complaints</h1><p>Report a problem and track its status.</p></div></div>${flash()}
+<div class="grid"><div class="panel"><div class="pt"><h2>New complaint</h2></div><form data-f="complaint"><label>Problem category</label>
+<select name="cat"><option>Electricity</option><option>Water</option><option>Cleaning</option><option>Plumbing</option><option>Furniture</option><option>Medical</option></select>
+<label>Description</label><textarea name="desc" placeholder="Describe your problem…" required></textarea><button>Submit complaint</button></form></div>
+<div class="panel"><div class="pt"><h2>${st ? "All complaints" : "My complaints"}</h2></div>${list.map(c => crow(c, st)).join("") || '<p class="center">Nothing here yet.</p>'}</div></div>`;
+}
+
+function leave(u){
+  const st = staff(u), list = mine(DB.leaves, u).slice().reverse(), t = today();
+  const rows = list.map(l => { const o = DB.users.find(x => x.email === l.email);
+    return `<div class="cp"><div><b>${esc(l.from)} → ${esc(l.to)}</b><p>${esc(l.reason)}</p><small>#${l.id} · ${esc(l.time)}${st ? " · " + esc(o ? o.name : l.email) : ""}</small></div>
+<div class="rt"><span class="tag ${l.status === "Approved" ? "done" : l.status === "Rejected" ? "rej" : "pending"}">${l.status}</span>
+${st && l.status === "Pending" ? `<div class="inl"><button class="mini" data-a="leave" data-id="${l.id}" data-v="Approved">Approve</button><button class="mini red" data-a="leave" data-id="${l.id}" data-v="Rejected">Reject</button></div>` : ""}</div></div>`; }).join("");
+  const form = st ? `<div class="panel"><div class="pt"><h2>Leave approvals</h2></div><p class="center">Approve or reject student requests on the right.</p></div>`
+    : `<div class="panel"><div class="pt"><h2>Apply for leave</h2></div><form data-f="leave"><label>Leaving on</label><input type="date" name="from" min="${t}" required><label>Returning on</label><input type="date" name="to" min="${t}" required><label>Reason</label><textarea name="reason" placeholder="Home visit, hospital, event…" required></textarea><button>Send request</button></form></div>`;
+  return `<div class="top"><div><h1>📝 Leave</h1><p>Apply for an outpass and track approval.</p></div></div>${flash()}<div class="grid">${form}<div class="panel"><div class="pt"><h2>${st ? "All requests" : "My requests"}</h2></div>${rows || '<p class="center">No leave requests yet.</p>'}</div></div>`;
+}
+
+function fees(u){
+  if (!staff(u)) { const p = u.fee === "PAID";
+    return `<div class="top"><div><h1>💰 Fees</h1><p>Your hostel fee status.</p></div></div><div class="cards"><div class="card"><div class="ic">💰</div><p>Status</p><h2>${esc(u.fee)}</h2><span>₹${RENT.toLocaleString("en-IN")} / month</span></div></div>
+<div class="panel"><p class="center">${p ? "Thank you! Your fee is cleared. 🎉" : "Your fee is pending. Please pay at the hostel office; the warden will mark it as paid."}</p></div>`; }
+  const ss = DB.users.filter(x => !staff(x)), paid = ss.filter(x => x.fee === "PAID").length, pend = ss.length - paid;
+  return `<div class="top"><div><h1>💰 Fees</h1><p>Track hostel fee payments.</p></div></div>${flash()}
+<div class="cards"><div class="card"><div class="ic">✅</div><p>Paid</p><h2>${paid}</h2><span>students</span></div><div class="card"><div class="ic">⏳</div><p>Pending</p><h2>${pend}</h2><span>₹${(pend * RENT).toLocaleString("en-IN")} to collect</span></div></div>
+<div class="panel scroll"><table class="tbl"><tr><th>Student</th><th>Room</th><th>Status</th><th></th></tr>${ss.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.room)}</td><td><span class="tag ${x.fee === "PAID" ? "done" : "pending"}">${x.fee}</span></td>
+<td><button class="mini" data-a="fee" data-e="${esc(x.email)}" data-v="${x.fee === "PAID" ? "PENDING" : "PAID"}">Mark ${x.fee === "PAID" ? "pending" : "paid"}</button></td></tr>`).join("")}</table></div>`;
+}
+
+function rooms(u){
+  if (!staff(u)) return `<div class="top"><div><h1>🛏️ My room</h1><p>Your room and roommates.</p></div></div><div class="grid"><div class="card"><div class="ic">🛏️</div><p>Room</p><h2>${esc(u.room)}</h2><span>${u.room === "Unassigned" ? "Waiting for the warden to assign" : "Allotted"}</span></div>
+<div class="panel"><div class="pt"><h2>Roommates</h2></div>${roommates(u).map(r => `<div class="row">${esc(r.name)} <b>${esc(r.email)}</b></div>`).join("") || '<p class="center">No roommates yet.</p>'}</div></div>`;
+  const ss = DB.users.filter(x => !staff(x)).sort((a, b) => a.room.localeCompare(b.room));
+  return `<div class="top"><div><h1>🛏️ Rooms</h1><p>Occupancy and room allotment.</p></div></div>${flash()}<div class="panel scroll"><table class="tbl"><tr><th>Room</th><th>Student</th><th>Assign room</th></tr>
+${ss.map(x => `<tr><td><b>${esc(x.room)}</b></td><td>${esc(x.name)}</td><td><form data-f="assign" class="inl"><input type="hidden" name="email" value="${esc(x.email)}"><input name="room" placeholder="e.g. B-101" pattern="[A-Za-z0-9\\-]{1,10}" required><button class="mini">Assign</button></form></td></tr>`).join("")}</table></div>`;
+}
+
+function mess(u){
+  const d = (new Date().getDay() + 6) % 7, a = avg(), n = DB.ratings.length;
+  return `<div class="top"><div><h1>🍛 Mess</h1><p>Weekly menu and student ratings.</p></div></div>${flash()}
+<div class="cards"><div class="card"><div class="ic">⭐</div><p>Average rating</p><h2>${n ? a.toFixed(1) : "–"}</h2><span>${n} rating(s)</span></div></div>
+${staff(u) ? "" : `<div class="panel" style="margin-bottom:18px"><div class="pt"><h2>Rate today’s mess</h2></div><form data-f="rate"><select name="s"><option value="5">⭐⭐⭐⭐⭐ Excellent</option><option value="4">⭐⭐⭐⭐ Good</option><option value="3">⭐⭐⭐ Okay</option><option value="2">⭐⭐ Poor</option><option value="1">⭐ Bad</option></select><button>Submit rating</button></form></div>`}
+<div class="panel scroll"><table class="tbl"><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr>${MENU.map((r, i) => `<tr class="${i === d ? "today" : ""}">${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+
+function profile(u){
+  return `<div class="top"><div><h1>👤 Profile</h1><p>Your account details.</p></div><div class="av">${esc(u.name.split(" ").slice(0,2).map(w => w[0]).join(""))}</div></div>${flash()}
+<div class="grid"><div class="panel"><div class="pt"><h2>Details</h2></div><div class="row">Name <b>${esc(u.name)}</b></div><div class="row">Email <b>${esc(u.email)}</b></div><div class="row">Role <b>${esc(u.role)}</b></div><div class="row">Room <b>${esc(u.room)}</b></div><div class="row">Attendance <b>${u.att}%</b></div></div>
+<div class="panel"><div class="pt"><h2>Change password</h2></div><form data-f="pw"><input name="old" type="password" placeholder="Current password" required><input name="nw" type="password" placeholder="New password (min 6)" required><button>Update password</button></form></div></div>
+<p class="center">Data is saved in this browser only. <a data-a="reset">Reset demo data</a></p>`;
+}
+
+function sos(u){
+  const t = now(); DB.sos.push({time: t, name: u.name, room: u.room}); save();
+  return `<div class="panel narrow"><div class="big">🚨</div><h1 style="color:#dc2626;margin:12px 0">Emergency alert sent</h1><p class="center">Warden and security have been notified.</p>
+<div class="demo" style="text-align:left;line-height:2"><b>Name:</b> ${esc(u.name)}<br><b>Room:</b> ${esc(u.room)}<br><b>Time:</b> ${esc(t)}</div><br><a class="sm" href="#dashboard">Back to dashboard</a></div>`;
+}
+
+function render(){
+  const v = (location.hash || "#").slice(1) || "dashboard", u = DB && me(), app = $("#app");
+  if (!u) { app.className = "auth"; app.innerHTML = v === "register" ? regView() : loginView(); return; }
+  app.className = "";
+  const views = {dashboard, rooms, fees, complaints, mess, leave, profile, sos}, key = views[v] ? v : "dashboard";
+  app.innerHTML = shell(key === "sos" ? "dashboard" : key, views[key](u)); window.scrollTo(0, 0);
+}
+addEventListener("hashchange", render);
+
+// ---------- actions ----------
+const forms = {
+  async login(f){
+    const u = DB.users.find(x => x.email === f.email.trim().toLowerCase());
+    if (!u || u.role !== f.role || u.hash !== await sha(u.salt + f.password)) { say("err", "Wrong email, password or role. Please try again."); return render(); }
+    DB.session = u.email; save(); go("dashboard");
+  },
+  async register(f){
+    const email = f.email.trim().toLowerCase(), name = f.name.trim();
+    const bad = name.length < 2 ? "Please enter your full name." : f.password.length < 6 ? "Password must be at least 6 characters." : f.password !== f.confirm ? "Passwords do not match." : DB.users.some(x => x.email === email) ? "That email is already registered." : "";
+    if (bad) { say("err", bad); return render(); }
+    DB.users.push(await mk(email, name, "Unassigned", "Student", f.password, "PENDING", 100)); save();
+    say("ok", "Account created! Please log in."); go("");
+  },
+  complaint(f){
+    const desc = f.desc.trim(); if (!desc) return;
+    const prio = f.cat === "Medical" ? "CRITICAL" : (f.cat === "Electricity" || f.cat === "Water") ? "HIGH" : "MEDIUM", id = nextId(DB.complaints);
+    DB.complaints.push({id, email: DB.session, cat: f.cat, desc, prio, status: "Pending", time: now()}); save();
+    say("ok", `Complaint #${id} submitted (${prio} priority).`); render();
+  },
+  leave(f){
+    const err = f.to < f.from ? "Return date cannot be before the leaving date." : f.from < today() ? "Leaving date cannot be in the past." : !f.reason.trim() ? "Please give a reason." : "";
+    if (err) { say("err", err); return render(); }
+    DB.leaves.push({id: nextId(DB.leaves), email: DB.session, from: f.from, to: f.to, reason: f.reason.trim(), status: "Pending", time: now()}); save();
+    say("ok", "Leave request sent to the warden."); render();
+  },
+  assign(f){ const s = DB.users.find(x => x.email === f.email), r = f.room.trim().toUpperCase();
+    if (s && /^[A-Z0-9-]{1,10}$/.test(r)) { s.room = r; save(); say("ok", "Room updated."); } render(); },
+  rate(f){ const t = today(); DB.ratings = DB.ratings.filter(r => !(r.email === DB.session && r.d === t)); DB.ratings.push({email: DB.session, d: t, s: +f.s}); save(); say("ok", "Thanks for rating today’s mess!"); render(); },
+  async pw(f){ const u = me();
+    if (u.hash !== await sha(u.salt + f.old)) say("err", "Current password is wrong.");
+    else if (f.nw.length < 6) say("err", "New password must be at least 6 characters.");
+    else { u.salt = rnd(); u.hash = await sha(u.salt + f.nw); save(); say("ok", "Password changed."); }
+    render(); }
+};
+document.addEventListener("submit", e => { const fn = forms[e.target.dataset.f]; if (!fn) return; e.preventDefault(); fn(Object.fromEntries(new FormData(e.target))); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return; const u = me(), a = b.dataset.a, d = b.dataset;
+  if (a === "logout") { DB.session = null; save(); go(""); }
+  else if (a === "reset") { if (confirm("Reset all demo data in this browser?")) { try { localStorage.removeItem(KEY); } catch(x){} DB = null; location.hash = ""; init(); } }
+  else if (u && staff(u)) {
+    if (a === "resolve") { const c = DB.complaints.find(x => x.id == d.id); if (c) c.status = "Resolved"; say("ok", "Complaint marked as resolved."); }
+    if (a === "leave") { const l = DB.leaves.find(x => x.id == d.id); if (l && l.status === "Pending") l.status = d.v; say("ok", "Leave request updated."); }
+    if (a === "fee") { const s = DB.users.find(x => x.email === d.e); if (s) s.fee = d.v; say("ok", "Fee status updated."); }
+    save(); render();
+  }
+});
+init();
+</script>
+</body>
+</html>
